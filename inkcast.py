@@ -25,7 +25,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 from aiohttp import web
 from PySide6.QtCore import Qt, QObject, Signal, QPointF, QRectF, QTimer, QBuffer, QByteArray, QIODevice
-from PySide6.QtGui import (QAction, QColor, QFont, QGuiApplication, QIcon, QImage, QPainter,
+from PySide6.QtGui import (QAction, QActionGroup, QColor, QFont, QGuiApplication, QIcon, QImage, QPainter,
                            QPainterPath, QPen, QPixmap, QPolygonF, QRegion)
 from PySide6.QtWidgets import QApplication, QLabel, QMenu, QSystemTrayIcon, QVBoxLayout, QWidget
 
@@ -225,6 +225,14 @@ class Overlay(QWidget):
     @property
     def items(self):
         return self.pages[self.page]
+
+    def set_screen(self, screen):
+        """Cover another display (ink is stored relative to the screen, so it carries over)."""
+        self.setGeometry(screen.geometry())
+        self.cache = None
+        self.dirty = True
+        self.full = True
+        self.update()
 
     # ---- dirty-region tracking (repainting only what changed keeps it fast)
     def _mark(self, r):
@@ -614,6 +622,15 @@ class Server:
         self.tl = threading.local()
         self.loop = None
         self.grab_failed = False
+        self.mon = None       # mss monitor to capture; None = the primary one
+
+    def set_display(self, mon, aspect):
+        """Capture another monitor (callable from the GUI thread) and tell the tablet its new shape."""
+        self.mon = mon
+        self.aspect = aspect
+        if self.loop:
+            self.loop.call_soon_threadsafe(
+                lambda: asyncio.ensure_future(self.broadcast({"t": "screen", "aspect": aspect})))
 
     # ---- state mirror
     def apply(self, d):
@@ -681,7 +698,7 @@ class Server:
             self.tl.sct = mss.mss()
             mons = self.tl.sct.monitors[1:]
             self.tl.mon = next((m for m in mons if m["left"] == 0 and m["top"] == 0), mons[0])
-        shot = self.tl.sct.grab(self.tl.mon)
+        shot = self.tl.sct.grab(self.mon or self.tl.mon)
         img = Image.frombytes("RGB", shot.size, shot.bgra, "raw", "BGRX")
         if img.width > PREVIEW_WIDTH:
             img = img.resize((PREVIEW_WIDTH, round(img.height * PREVIEW_WIDTH / img.width)), Image.BILINEAR)
@@ -958,6 +975,28 @@ def qr_pixmap(text, module=7):
     return pm
 
 
+def monitor_for(screen):
+    """The mss monitor (physical pixels) that corresponds to a Qt screen."""
+    import mss
+    with mss.mss() as sct:
+        mons = sct.monitors[1:]
+
+    def phys(s):
+        d = s.devicePixelRatio()
+        return (round(s.geometry().width() * d), round(s.geometry().height() * d))
+
+    size = phys(screen)
+    same_mons = sorted((m for m in mons if (m["width"], m["height"]) == size),
+                       key=lambda m: (m["left"], m["top"]))
+    if not same_mons:   # sizes didn't match (odd scaling): fall back to the screen's position in the list
+        screens = QGuiApplication.screens()
+        return dict(mons[min(screens.index(screen), len(mons) - 1)])
+    # several identical monitors: pair them up left-to-right, top-to-bottom
+    same_scr = sorted((s for s in QGuiApplication.screens() if phys(s) == size),
+                      key=lambda s: (s.geometry().x(), s.geometry().y()))
+    return dict(same_mons[min(same_scr.index(screen), len(same_mons) - 1)])
+
+
 class ConnectWindow(QWidget):
     """Shows the tablet address as a QR code and as text to type."""
     def __init__(self, url):
@@ -1100,12 +1139,48 @@ def main():
 
     usb.triggered.connect(start_usb)
     usb.setVisible(os.path.isfile(usb_bat))
+    display_menu = QMenu("Display")
+    display_group = QActionGroup(display_menu)
+    display_group.setExclusive(True)
+    current = {"screen": QGuiApplication.primaryScreen()}
+
+    def use_display(screen, announce=True):
+        current["screen"] = screen
+        overlay.set_screen(screen)
+        g = screen.geometry()
+        try:
+            server.set_display(monitor_for(screen), g.width() / max(1, g.height()))
+        except Exception as e:
+            print("Couldn't switch display:", e)
+        if announce:
+            server.toast(f"Display {QGuiApplication.screens().index(screen) + 1}")
+
+    def rebuild_displays():
+        screens = QGuiApplication.screens()
+        if current["screen"] not in screens:      # the chosen display was unplugged
+            use_display(QGuiApplication.primaryScreen(), announce=False)
+        display_menu.clear()
+        for i, s in enumerate(screens):
+            g = s.geometry()
+            d = s.devicePixelRatio()
+            act = QAction(f"Display {i + 1}  ({round(g.width() * d)}x{round(g.height() * d)})"
+                          + ("  - main" if s is QGuiApplication.primaryScreen() else ""), display_menu)
+            act.setCheckable(True)
+            act.setChecked(s is current["screen"])
+            act.triggered.connect(lambda _c=False, s=s: use_display(s))
+            display_group.addAction(act)
+            display_menu.addAction(act)
+        display_menu.menuAction().setVisible(len(screens) > 1)
+
+    rebuild_displays()
+    menu.aboutToShow.connect(rebuild_displays)
     quit_ = QAction(f"Quit {APP}")
     quit_.triggered.connect(app.quit)
     menu.addAction(info)
     menu.addSeparator()
     for a in (paste, clear, board, toggle):
         menu.addAction(a)
+    menu.addMenu(display_menu)
     menu.addSeparator()
     menu.addAction(usb)
     menu.addAction(camera)
@@ -1918,6 +1993,9 @@ function connect(){
       } else send({t:'sync', pages, page, bg:S.bg});
       baseDirty = needDraw = true; updBg(); ui(); reqFrame();
     } else if (m.t === 'cmd') runCmd(m);
+    else if (m.t === 'screen') {   // the PC switched to another display
+      aspect = m.aspect || aspect; layout(); baseDirty = needDraw = true; haveFrame = false; updBg();
+    }
     else if (m.t === 'toast') toast(m.msg);
   };
 }
