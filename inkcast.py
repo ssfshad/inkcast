@@ -1168,7 +1168,21 @@ def main():
     display_menu = QMenu("Display")
     display_group = QActionGroup(display_menu)
     display_group.setExclusive(True)
-    current = {"screen": QGuiApplication.primaryScreen()}
+    current = {"screen": QGuiApplication.primaryScreen(), "wanted": None}
+    display_file = os.path.join(wificam.data_dir(), "display.json")
+
+    def display_key(s):
+        return [s.manufacturer(), s.model(), s.serialNumber(), s.name()]
+
+    def pick_display(screen):
+        """Chosen in the menu: remembered, also after a restart or when it is unplugged for a while."""
+        current["wanted"] = display_key(screen)
+        try:
+            with open(display_file, "w", encoding="utf-8") as f:
+                json.dump(current["wanted"], f)
+        except OSError:
+            pass
+        use_display(screen)
 
     def use_display(screen, announce=True):
         current["screen"] = screen
@@ -1183,23 +1197,42 @@ def main():
 
     def rebuild_displays():
         screens = QGuiApplication.screens()
-        if current["screen"] not in screens:      # the chosen display was unplugged
-            use_display(QGuiApplication.primaryScreen(), announce=False)
+        chosen = next((s for s in screens if display_key(s) == current["wanted"]), QGuiApplication.primaryScreen())
+        if chosen != current["screen"] or chosen.geometry() != overlay.geometry():
+            use_display(chosen, announce=False)     # unplugged, plugged in again, or another resolution
         display_menu.clear()
         for i, s in enumerate(screens):
             g = s.geometry()
             d = s.devicePixelRatio()
             act = QAction(f"Display {i + 1}  ({round(g.width() * d)}x{round(g.height() * d)})"
-                          + ("  - main" if s is QGuiApplication.primaryScreen() else ""), display_menu)
+                          + ("  - main" if s == QGuiApplication.primaryScreen() else ""), display_menu)
             act.setCheckable(True)
-            act.setChecked(s is current["screen"])
-            act.triggered.connect(lambda _c=False, s=s: use_display(s))
+            act.setChecked(s == current["screen"])
+            act.triggered.connect(lambda _c=False, s=s: pick_display(s))
             display_group.addAction(act)
             display_menu.addAction(act)
         display_menu.menuAction().setVisible(len(screens) > 1)
 
+    try:
+        with open(display_file, encoding="utf-8") as f:
+            current["wanted"] = json.load(f)
+    except (OSError, ValueError):
+        pass
     rebuild_displays()
     menu.aboutToShow.connect(rebuild_displays)
+
+    def displays_changed(*_):
+        QTimer.singleShot(300, rebuild_displays)    # Windows moves things around for a moment
+
+    def watch_display(s):
+        s.geometryChanged.connect(displays_changed)
+
+    for s in QGuiApplication.screens():
+        watch_display(s)
+    app.screenAdded.connect(watch_display)
+    app.screenAdded.connect(displays_changed)
+    app.screenRemoved.connect(displays_changed)
+    app.primaryScreenChanged.connect(displays_changed)
     quit_ = QAction(f"Quit {APP}")
     quit_.triggered.connect(app.quit)
     menu.addAction(info)
