@@ -1,0 +1,29 @@
+# Redraws the download counter in the README every hour.
+# The picture lives on its own branch (stats), so it doesn't fill the history of main.
+name: Download counter
+on:
+  schedule: [{ cron: "23 * * * *" }]
+  release: { types: [published] }
+  push: { branches: [main], paths: [".github/downloads.py", ".github/workflows/downloads.yml"] }
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: downloads
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Draw the counter
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+        run: python3 .github/downloads.py "$RUNNER_TEMP/downloads.svg"
+      - name: Save it if the number changed
+        run: |
+          git fetch -q origin stats && git show FETCH_HEAD:downloads.svg > old.svg 2>/dev/null || true
+          if cmp -s old.svg "$RUNNER_TEMP/downloads.svg"; then echo "No new downloads"; exit 0; fi
+          git checkout -q --orphan stats
+          git rm -rfq . && rm -f old.svg
+          cp "$RUNNER_TEMP/downloads.svg" .
+          git add downloads.svg
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Download counter"
+          git push -qf origin stats

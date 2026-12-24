@@ -8,6 +8,8 @@
 
 ### **[⬇ Download InkCast for Windows](https://github.com/ssfshad/inkcast/releases/latest/download/InkCast-windows-x64.zip)**
 
+[<img src="https://raw.githubusercontent.com/ssfshad/inkcast/stats/downloads.svg" width="330" alt="How many times InkCast has been downloaded">](https://github.com/ssfshad/inkcast/releases/latest)
+
 [![Latest release](https://img.shields.io/github/v/release/ssfshad/inkcast?label=version&color=ff3b30)](https://github.com/ssfshad/inkcast/releases/latest)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 ![Platform: Windows](https://img.shields.io/badge/PC-Windows%2010%20%7C%2011-0078d4)
