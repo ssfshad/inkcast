@@ -163,7 +163,7 @@ then restart InkCast.
 | `Ctrl+Alt+G` | Phone camera: go live / end |
 | `Ctrl+Alt+P` | Phone camera: pause / resume |
 
-The tray icon (red circle near the clock) also has Paste, Clear, Whiteboard, Hide and Quit. Click it to show the QR code again.
+The tray icon (red circle near the clock) also has Paste, Clear, Whiteboard, Hide, Display and Quit. Click it to show the QR code again.
 
 ## Pasting images
 
@@ -246,7 +246,7 @@ While it runs: **Alt + ↑ / ↓** zoom, **Alt + ← / →** rotate, **Alt + F**
 - Turn off any VPN on the PC; it can stop the tablet from reaching it.
 - **Fingers** on = fingers draw. Off = only the pencil draws. It switches off automatically the first time a pencil is used.
 - **Preview** turns the live PC picture on the tablet on or off. **Screen** and **Board** switch where you're drawing.
-- The ink draws on your primary monitor.
+- The ink draws on your primary monitor by default. With more than one monitor, pick another from **Display** in the tray menu; the tablet's live view follows.
 
 ## How InkCast compares
 
