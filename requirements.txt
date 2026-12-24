@@ -3,3 +3,4 @@ aiohttp
 mss
 pillow
 qrcode
+cryptography

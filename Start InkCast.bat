@@ -11,7 +11,7 @@ if errorlevel 1 (
 )
 
 echo Checking requirements (first run takes a minute)...
-python -m pip install --quiet --disable-pip-version-check PySide6 aiohttp mss pillow qrcode
+python -m pip install --quiet --disable-pip-version-check PySide6 aiohttp mss pillow qrcode cryptography
 if errorlevel 1 (
   echo Could not install requirements. Check your internet connection and try again.
   pause

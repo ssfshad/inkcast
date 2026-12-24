@@ -1,29 +1,54 @@
-# InkCast: draw on your Windows screen from an iPad or Android tablet
+# InkCast: draw on your Windows screen from any tablet, and use your phone as a wireless camera
 
 ![InkCast: draw live on your Windows screen from an iPad or Android tablet](screenshots/banner.png)
 
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 ![Platform: Windows](https://img.shields.io/badge/PC-Windows%2010%20%7C%2011-0078d4)
 ![Tablets: iPad and Android](https://img.shields.io/badge/tablet-iPad%20%7C%20Android-34c759)
+![Camera: Android, iPhone and iPad](https://img.shields.io/badge/wireless%20camera-Android%20%7C%20iPhone%20%7C%20iPad-ff9f0a)
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-ffcc00)
 
-**InkCast is a free, open-source screen annotation tool that turns your iPad or Android tablet into a wireless drawing pad for your Windows PC.** Write, highlight, draw arrows and point with a laser on top of anything on your screen (slides, code, browser, PDFs, videos) using an Apple Pencil, Samsung S Pen, any stylus, or just your finger.
+**InkCast is a free, open-source tool for Windows that does two things for your lessons, videos and streams:**
+
+1. ✏️ **Draw live on your PC screen** from an iPad, Android tablet or phone.
+2. 📷 **Use your phone as a wireless PC camera**, as a face cam or a document cam, and draw on top of it.
+
+Both run in the browser on your tablet or phone. **No app to install there. No cable. No subscription. No account.**
+
+**[⬇ Download InkCast for Windows](https://github.com/ssfshad/inkcast/releases/latest/download/InkCast-windows-x64.zip)** · [How to start](#getting-started) · [Phone camera](#use-your-phone-as-a-camera-over-wifi-no-app-no-cable)
+
+## Draw on your screen
+
+Write, highlight, draw arrows and point with a laser on top of anything on your screen (slides, code, browser, PDFs, videos) using an Apple Pencil, Samsung S Pen, any stylus, or just your finger.
 
 Your PC gets an invisible, click-through ink layer on top of everything. Open a page in your tablet's browser, and whatever you draw there shows up on the PC instantly, while your mouse and keyboard keep working normally underneath. Screen recorders and streaming software like OBS capture the ink, which makes it ideal for teaching, online classes, tutorial videos and live streams.
 
-No tablet app to install. No subscription. No account.
-
 ![Annotating a lesson slide live from a tablet](screenshots/annotate.png)
+
+## Turn your phone into a wireless camera
+
+![A phone filming a notebook, shown live on a Windows PC with InkCast drawings on top](screenshots/phone-camera.png)
+
+You already own a good camera: it's in your pocket. Choose **Phone camera (WiFi)** in the InkCast menu, scan the QR code, tap **Allow**, and the phone's picture is live on your PC.
+
+- **Android, iPhone and iPad**, front or back camera, up to 1080p
+- **Draw on top of the live picture** with InkCast: circle a step in a notebook, point at a part of a circuit
+- **Ready for OBS:** one address gives you a clean picture with no buttons
+- **Zoom, rotate, mirror, phone light and full screen**, controlled from the PC
+- **Private:** the video goes straight from the phone to your PC over your own WiFi, never through the internet
+
+[Set it up in a minute →](#use-your-phone-as-a-camera-over-wifi-no-app-no-cable)
 
 ## Who it's for
 
 - **Teachers and tutors** recording lessons or teaching online over Zoom, Google Meet or Teams
-- **YouTubers and course creators** who want to draw on screen while recording
+- **YouTubers and course creators** who want to draw on screen while recording, or need a face cam or document cam without buying one
 - **Streamers** who want to sketch, circle and point during a live stream
 - **Anyone presenting** who wants a laser pointer and whiteboard without buying a drawing tablet
 
 ## Features
 
+- **Phone camera over WiFi:** scan a code and your Android phone, iPhone or iPad becomes a camera on your PC, with no app and no cable ([details](#use-your-phone-as-a-camera-over-wifi-no-app-no-cable))
 - **Pens:** pen, marker, highlighter, neon (glowing ink) and a laser pointer that fades away on its own
 - **Shapes:** line, arrow, **curved arrow**, box, circle
 - **Text** in three fonts (sans, handwriting, serif); tap existing text to edit it
@@ -154,7 +179,26 @@ WiFi can briefly stall and make the ink jump. With a USB cable, the pen data goe
 
 > The `localhost` page keeps its own settings (palette, Fingers), separate from the WiFi address. If you [changed the port](#change-the-port), USB mode uses the new one automatically.
 
+## Use your phone as a camera over WiFi (no app, no cable)
+
+Works with Android phones, iPhones and iPads. Use it as a **face cam**, a **document camera**, or a **full-screen camera you can draw over** with InkCast.
+
+1. In the InkCast tray menu, choose **Phone camera (WiFi)**. A window opens with a QR code.
+2. Scan the code with the phone and open the link. The phone must be on the same WiFi as the PC.
+3. **The first time, the phone says the page is not private.** This is expected: browsers only allow the camera on secure pages, so InkCast makes its own certificate on your PC, and the phone doesn't know it yet.
+   - **Android (Chrome):** tap **Advanced → Proceed**.
+   - **iPhone, iPad (Safari):** tap **Show Details → visit this website**.
+4. Tap **Allow** for the camera. The picture appears on the PC. Keep the page open on the phone.
+
+Move the mouse over the picture for the controls: switch camera, light, rotate, mirror, fill, zoom, 1080p / 720p and full screen. Shortcuts: **R** rotate, **M** mirror, **F** or double-click full screen, mouse wheel zoom. If the picture stutters on a weak WiFi, choose **720p**.
+
+**In OBS**, add a **Browser Source** with the address `http://localhost:8765/camera?obs` (1920 × 1080). It shows only the picture, with no buttons.
+
+The video goes straight from the phone to your PC over your own WiFi and never to the internet. Only the PC that runs InkCast can open the camera window. The phone page uses port `8766` (always one above InkCast's port).
+
 ## Use your Android phone as a camera (USB, no app)
+
+> **Most people don't need this.** The [WiFi camera](#use-your-phone-as-a-camera-over-wifi-no-app-no-cable) is easier to set up and works with iPhones too. Use USB if your WiFi is weak, or for the steadiest picture in a long recording.
 
 Turn your Android phone into a smooth, low-lag camera for your recordings: a **face cam** in the corner, a **document camera** pointed at paper or a book, or a **full-screen live camera you can draw over** with InkCast. It runs over a USB cable, so it doesn't depend on WiFi, and nothing gets installed on the phone.
 
@@ -219,8 +263,8 @@ Android has a built-in developer tool called adb. When USB debugging is on, adb 
 **Can I use it as a whiteboard?**
 Yes. Tap **Board** and pick a white, grid, black or green chalkboard background from the menu, and tap **Screen** to go back. Each keeps its own drawings.
 
-**Can I use my Android phone as a webcam without installing an app?**
-Yes. InkCast's camera launcher streams your phone's camera to the PC over USB using scrcpy, with nothing installed on the phone. It needs Android 12 or newer with USB debugging turned on. See [Use your Android phone as a camera](#use-your-android-phone-as-a-camera-usb-no-app).
+**Can I use my phone as a webcam without installing an app?**
+Yes. Over WiFi, any phone or iPad can [share its camera from the browser](#use-your-phone-as-a-camera-over-wifi-no-app-no-cable). For the steadiest picture on Android, InkCast's USB camera launcher streams your phone's camera to the PC over USB using scrcpy, with nothing installed on the phone. It needs Android 12 or newer with USB debugging turned on. See [Use your Android phone as a camera](#use-your-android-phone-as-a-camera-usb-no-app).
 
 **Does it work on Mac or Linux?**
 The PC side is built and tested for Windows 10 and 11. Most of it is cross-platform Python, but keyboard shortcuts and fonts are Windows-specific for now.
@@ -247,7 +291,7 @@ Text uses the same font files on both ends (the PC shares its fonts with the tab
 
 ## Credits
 
-The phone camera and USB tablet features use [scrcpy](https://github.com/Genymobile/scrcpy) by Genymobile (Apache License 2.0). It's downloaded from its official release on first use and isn't bundled with InkCast.
+The USB camera and USB tablet features (both optional) use [scrcpy](https://github.com/Genymobile/scrcpy) by Genymobile (Apache License 2.0). It's downloaded from its official release on first use and isn't bundled with InkCast.
 
 ## License
 

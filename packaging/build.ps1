@@ -12,7 +12,15 @@ $venv = Join-Path $root 'build\venv'
 if (-not (Test-Path (Join-Path $venv 'Scripts\python.exe'))) {
     # Prefer the python.org Python via the py launcher: an Anaconda-based environment loads
     # Anaconda's own Qt DLLs and PySide6 fails to start.
-    if (Get-Command py -ErrorAction SilentlyContinue) { py -3 -m venv $venv } else { python -m venv $venv }
+    # 3.14 or older first: with 3.15, PyInstaller leaves out a file that the phone camera needs (python3t.dll).
+    $made = $false
+    if (Get-Command py -ErrorAction SilentlyContinue) {
+        foreach ($v in '3.14', '3.13', '3.12', '3') {
+            cmd /c "py -$v -c pass >nul 2>&1"
+            if ($LASTEXITCODE -eq 0) { py "-$v" -m venv $venv; $made = $true; break }
+        }
+    }
+    if (-not $made) { python -m venv $venv }
     if ($LASTEXITCODE) { throw 'could not create the build environment' }
 }
 $py = Join-Path $venv 'Scripts\python.exe'

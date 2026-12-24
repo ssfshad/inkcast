@@ -29,6 +29,8 @@ from PySide6.QtGui import (QAction, QColor, QFont, QGuiApplication, QIcon, QImag
                            QPainterPath, QPen, QPixmap, QPolygonF, QRegion)
 from PySide6.QtWidgets import QApplication, QLabel, QMenu, QSystemTrayIcon, QVBoxLayout, QWidget
 
+import wificam
+
 APP = "InkCast"
 # folder with the launchers (InkCast USB.bat, camera\): next to InkCast.exe when packaged, else next to this file
 APP_DIR = os.path.dirname(sys.executable if getattr(sys, "frozen", False) else os.path.abspath(__file__))
@@ -614,6 +616,7 @@ class Server:
         self.tl = threading.local()
         self.loop = None
         self.grab_failed = False
+        self.cam = wificam.WifiCam(PORT, local_ip, all_ips)
 
     # ---- state mirror
     def apply(self, d):
@@ -855,6 +858,7 @@ class Server:
         app.router.add_get("/manifest.json", self.manifest)
         app.router.add_get("/font/{name}", self.font)
         app.router.add_get("/ws", self.ws_handler)
+        self.cam.add_routes(app)
         runner = web.AppRunner(app, access_log=None)
         self.loop.run_until_complete(runner.setup())
         try:
@@ -1079,6 +1083,8 @@ def main():
 
     toggle.triggered.connect(toggle_ink)
     cam_bat = os.path.join(APP_DIR, "camera", "InkCast Camera.bat")
+    wifi_cam = QAction("Phone camera (WiFi)...")
+    wifi_cam.triggered.connect(lambda: wificam.open_window(PORT))
     camera = QAction("Phone camera (USB)...")
 
     def start_camera():
@@ -1108,6 +1114,7 @@ def main():
         menu.addAction(a)
     menu.addSeparator()
     menu.addAction(usb)
+    menu.addAction(wifi_cam)
     menu.addAction(camera)
     menu.addSeparator()
     menu.addAction(quit_)
