@@ -1,72 +1,43 @@
-# InkCast: draw on your Windows screen from any tablet, and use your phone as a wireless camera
+# InkCast
 
-![InkCast: draw live on your Windows screen from an iPad or Android tablet](screenshots/banner.png)
+### Draw on your Windows screen from any tablet. Turn your phone into a wireless camera.
 
+![A tablet draws on a Windows PC while a phone, used as its camera, puts the presenter on the screen in a blast of fire](screenshots/demo.gif)
+
+**Free and open source. No app on your tablet or phone. No cable. No account. No subscription.** Scan a QR code and start.
+
+### **[⬇ Download InkCast for Windows](https://github.com/ssfshad/inkcast/releases/latest/download/InkCast-windows-x64.zip)**
+
+[![Latest release](https://img.shields.io/github/v/release/ssfshad/inkcast?label=version&color=ff3b30)](https://github.com/ssfshad/inkcast/releases/latest)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 ![Platform: Windows](https://img.shields.io/badge/PC-Windows%2010%20%7C%2011-0078d4)
-![Tablets: iPad and Android](https://img.shields.io/badge/tablet-iPad%20%7C%20Android-34c759)
-![Camera: Android, iPhone and iPad](https://img.shields.io/badge/wireless%20camera-Android%20%7C%20iPhone%20%7C%20iPad-ff9f0a)
-![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-ffcc00)
+![Tablets: iPad and Android](https://img.shields.io/badge/draw%20with-iPad%20%7C%20Android-34c759)
+![Camera: Android, iPhone and iPad](https://img.shields.io/badge/camera-Android%20%7C%20iPhone%20%7C%20iPad-ff9f0a)
 
-**InkCast is a free, open-source tool for Windows that does two things for your lessons, videos and streams:**
+| ✏️ Draw on anything | 📷 Use your phone as a camera | 🔥 Look like a pro |
+|---|---|---|
+| Pens, arrows, shapes, text, laser pointer and a whiteboard, on top of slides, PDFs, code or video | A face cam or document cam over WiFi, from any Android phone, iPhone or iPad | Float in a circle over your slides, remove your background, and appear in a blast of fire |
 
-1. ✏️ **Draw live on your PC screen** from an iPad, Android tablet or phone.
-2. 📷 **Use your phone as a wireless PC camera**, as a face cam or a document cam, and draw on top of it.
+**Made for** teachers and tutors, YouTubers, course creators, streamers, and anyone who explains things on a screen. It works with OBS, Zoom, Google Meet, Teams and any screen recorder.
 
-Both run in the browser on your tablet or phone. **No app to install there. No cable. No subscription. No account.**
+[How to start](#getting-started) · [Phone camera](#use-your-phone-as-a-camera-over-wifi-no-app-no-cable) · [Shortcuts](#pc-shortcuts) · [FAQ](#faq)
 
-**[⬇ Download InkCast for Windows](https://github.com/ssfshad/inkcast/releases/latest/download/InkCast-windows-x64.zip)** · [How to start](#getting-started) · [Phone camera](#use-your-phone-as-a-camera-over-wifi-no-app-no-cable)
+---
 
-## Draw on your screen
+## ✏️ Draw on your screen from a tablet
 
-Write, highlight, draw arrows and point with a laser on top of anything on your screen (slides, code, browser, PDFs, videos) using an Apple Pencil, Samsung S Pen, any stylus, or just your finger.
-
-Your PC gets an invisible, click-through ink layer on top of everything. Open a page in your tablet's browser, and whatever you draw there shows up on the PC instantly, while your mouse and keyboard keep working normally underneath. Screen recorders and streaming software like OBS capture the ink, which makes it ideal for teaching, online classes, tutorial videos and live streams.
+Write on top of **anything** on your PC with an Apple Pencil, Samsung S Pen, any stylus, or your finger. The ink appears on the PC almost instantly, and your mouse and keyboard keep working normally underneath.
 
 ![Annotating a lesson slide live from a tablet](screenshots/annotate.png)
 
-## Turn your phone into a wireless camera
-
-![A phone filming a notebook, shown live on a Windows PC with InkCast drawings on top](screenshots/phone-camera.png)
-
-You already own a good camera: it's in your pocket. Choose **Phone camera (WiFi)** in the InkCast menu, scan the QR code, tap **Allow**, and the phone's picture is live on your PC.
-
-- **Android, iPhone and iPad**, front or back camera, up to 1080p
-- **Draw on top of the live picture** with InkCast: circle a step in a notebook, point at a part of a circuit
-- **Ready for OBS:** one address gives you a clean picture with no buttons
-- **Test first, then go live:** you start in a private preview, and appear in a **blast of fire or a cloud of smoke** in a room that looked empty
-- **Put your camera anywhere on the desktop**, in a circle, square or rounded frame, on top of your slides
-- **Blur your background, make it one color, or remove it** so only you are left
-- Add filters, or **pause** with your own "Be right back" screen
-- **Zoom, rotate, mirror, phone light and full screen**, controlled from the PC
-- **Private:** the video goes straight from the phone to your PC over your own WiFi, never through the internet
-
-[Set it up in a minute →](#use-your-phone-as-a-camera-over-wifi-no-app-no-cable)
-
-## Who it's for
-
-- **Teachers and tutors** recording lessons or teaching online over Zoom, Google Meet or Teams
-- **YouTubers and course creators** who want to draw on screen while recording, or need a face cam or document cam without buying one
-- **Streamers** who want to sketch, circle and point during a live stream
-- **Anyone presenting** who wants a laser pointer and whiteboard without buying a drawing tablet
-
-## Features
-
-- **Phone camera over WiFi:** scan a code and your Android phone, iPhone or iPad becomes a camera on your PC, with no app and no cable ([details](#use-your-phone-as-a-camera-over-wifi-no-app-no-cable))
-- **Pens:** pen, marker, highlighter, neon (glowing ink) and a laser pointer that fades away on its own
-- **Shapes:** line, arrow, **curved arrow**, box, circle
-- **Text** in three fonts (sans, handwriting, serif); tap existing text to edit it
-- **Images:** pick from your tablet, paste from the clipboard, drag and drop, or copy an image on the PC and press `Ctrl+Alt+V`
-- **Select:** tap one thing, or draw a loop around several (the ends join up automatically, so a rough curve is enough). Then move them, resize them from the corner dots, or change their color, size or font together
-- **Colors:** a palette of quick colors plus a full color picker. Tap **+** to add a color, or tap the selected color again to change or delete it (up to 16 colors); your palette is remembered
-- **Whiteboard:** tap **Board** and pick a white, grid, black or green chalkboard board; each keeps its own drawings
-- **Undo / redo, eraser, clear.** Tap with **two fingers to undo** and **three fingers to redo**
-- **Works with fingers or a pencil.** When a pencil is detected, fingers stop drawing automatically so your palm can rest on the screen (toggle with **Fingers**)
-- **Pinch to zoom** with two fingers for fine detail, and drag with one finger (or two) to move around while zoomed; pinch back out to return to the full view
-- **Live screen preview** on the tablet so you can see where you're drawing
-- **PC keyboard shortcuts** so you can control it without touching the tablet
-- **Android tablet over USB:** plug the tablet into the PC for steadier, lower lag than WiFi ([details](#connect-an-android-tablet-over-usb-lowest-lag))
-- **Phone camera over USB:** use your Android phone as a face cam or document cam, with no app on the phone ([details](#use-your-android-phone-as-a-camera-usb-no-app))
+- **Pens:** pen, marker, highlighter, glowing neon, and a laser pointer that fades away on its own
+- **Shapes and text:** line, arrow, curved arrow, box, circle, and text in three fonts
+- **Whiteboard:** white, grid, black or green chalkboard, one tap away
+- **Select and change:** draw a loop around things, then move, resize or recolor them together
+- **Images:** paste, drag and drop, or pick from your tablet
+- **Live view of your PC** on the tablet, so you see where you draw. Pinch to zoom in for fine detail
+- **Natural gestures:** two fingers to undo, three to redo, and your palm can rest on the screen while you use a pencil
+- **More than one monitor?** Choose which one to draw on
 
 | Circle to select | Edit many things at once |
 |---|---|
@@ -74,11 +45,40 @@ You already own a good camera: it's in your pocket. Choose **Phone camera (WiFi)
 
 ![Whiteboard mode](screenshots/whiteboard.png)
 
+## 📷 Turn your phone into a wireless camera
+
+You already own a good camera: it's in your pocket. Scan a QR code, tap **Allow**, and it's live on your PC.
+
+![Four ways to use the camera: in a frame, only you without a background, appearing in a blast, and a pause screen](screenshots/camera-studio.png)
+
+- **Over any app:** put yourself in a **circle, square or rounded frame** on top of your slides. Drag it anywhere, scroll to resize
+- **No green screen needed:** **blur** your background, make it **one color**, or **remove it** so only you are left
+- **Make an entrance:** viewers see your empty room, then a **blast of fire or smoke**, and there you are
+- **Test before you go live:** a private preview shows your face, light and frame first. Nothing goes on air until you press **Go live**
+- **Step away:** an animated pause screen with your own words, like "Back in 5 minutes"
+- **Ready for OBS:** one address gives you a clean picture with a see-through background
+- **In control from the PC:** zoom, rotate, mirror, filters, phone light, up to 1080p, or 720p at 60 pictures a second
+- **Private:** the video goes straight from the phone to your PC over your own WiFi, never through the internet
+
+**It's a document camera too.** Point the phone at a notebook, a book or a circuit, and draw on top of the live picture:
+
+![A phone filming a notebook, shown live on a Windows PC with InkCast drawings on top](screenshots/phone-camera.png)
+
+[Set it up in a minute →](#use-your-phone-as-a-camera-over-wifi-no-app-no-cable)
+
+## ⚡ And also
+
+- **Control it from the keyboard** in any app, with [shortcuts](#pc-shortcuts) for undo, clear, whiteboard, go live and more
+- **Android tablet over USB:** plug it in for steadier, lower lag than WiFi ([details](#connect-an-android-tablet-over-usb-lowest-lag))
+- **Android phone camera over USB:** for the steadiest picture in a long recording ([details](#use-your-android-phone-as-a-camera-usb-no-app))
+- **Your own colors:** a palette of up to 16 that InkCast remembers
+
 ## Requirements
 
 - Windows 10 or 11
 - Nothing else if you use the [download](#easiest-download-inkcastexe). To run from source: [Python 3.10+](https://www.python.org/downloads/) (tick **"Add python.exe to PATH"** during install)
-- A tablet (iPad or Android) on the **same WiFi network** as the PC, using Safari, Chrome or another modern browser
+- To draw: a tablet (iPad or Android) on the **same WiFi network** as the PC, using Safari, Chrome or another modern browser
+- For the phone camera: an Android phone, iPhone or iPad on the same WiFi, and **Edge, Chrome or Brave** on the PC (most Windows PCs already have Edge)
 
 ## Getting started
 
@@ -246,7 +246,7 @@ While it runs: **Alt + ↑ / ↓** zoom, **Alt + ← / →** rotate, **Alt + F**
 - Turn off any VPN on the PC; it can stop the tablet from reaching it.
 - **Fingers** on = fingers draw. Off = only the pencil draws. It switches off automatically the first time a pencil is used.
 - **Preview** turns the live PC picture on the tablet on or off. **Screen** and **Board** switch where you're drawing.
-- The ink draws on your primary monitor by default. With more than one monitor, pick another from **Display** in the tray menu; the tablet's live view follows.
+- The ink draws on your primary monitor by default. With more than one monitor, pick another from **Display** in the tray menu; the tablet's live view follows, and InkCast remembers your choice.
 
 ## How InkCast compares
 
@@ -301,7 +301,7 @@ It makes a clean environment in `build\`, then puts `InkCast.exe` in `dist\InkCa
 
 ## How it works
 
-`inkcast.py` runs three things:
+`inkcast.py` runs three things (the phone camera is in `wificam.py`, and its window on the desktop in `camfloat.py`):
 
 1. A transparent, always-on-top window that ignores mouse input and renders the ink with Qt. Only the part of the screen that changed is repainted.
 2. A small web server that serves the tablet page and receives pen input over a WebSocket. Strokes are sent the moment they happen, and moving or resizing a selection sends a single tiny transform instead of all the points.
@@ -309,7 +309,7 @@ It makes a clean environment in `build\`, then puts `InkCast.exe` in `dist\InkCa
 
 Text uses the same font files on both ends (the PC shares its fonts with the tablet), so text looks the same in both places.
 
-## Credits
+## Built with
 
 The USB camera and USB tablet features (both optional) use [scrcpy](https://github.com/Genymobile/scrcpy) by Genymobile (Apache License 2.0). It's downloaded from its official release on first use and isn't bundled with InkCast.
 
@@ -318,3 +318,11 @@ The background effects use [MediaPipe Selfie Segmentation](https://www.npmjs.com
 ## License
 
 [Apache License 2.0](LICENSE)
+
+## Thank you
+
+InkCast gets better because people share their work. ❤️
+
+- **[Sarath Divakaran](https://github.com/Sarath-D)** added [drawing on any monitor](https://github.com/ssfshad/inkcast/pull/2), the first pull request merged into InkCast.
+
+Want to help too? [Report a problem or suggest an idea](https://github.com/ssfshad/inkcast/issues), or send a pull request. If InkCast helps you, a ⭐ helps other people find it.
