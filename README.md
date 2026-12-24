@@ -15,6 +15,7 @@
 ![Platform: Windows](https://img.shields.io/badge/PC-Windows%2010%20%7C%2011-0078d4)
 ![Tablets: iPad and Android](https://img.shields.io/badge/draw%20with-iPad%20%7C%20Android-34c759)
 ![Camera: Android, iPhone and iPad](https://img.shields.io/badge/camera-Android%20%7C%20iPhone%20%7C%20iPad-ff9f0a)
+![Page views](https://komarev.com/ghpvc/?username=ssfshad-inkcast&label=views&color=ff3b30&style=flat&base=232)
 
 | ✏️ Draw on anything | 📷 Use your phone as a camera | 🔥 Look like a pro |
 |---|---|---|
