@@ -11,7 +11,8 @@ import urllib.request
 
 REPO = os.environ.get("GITHUB_REPOSITORY") or "ssfshad/inkcast"
 VIEWS_URL = "https://komarev.com/ghpvc/?username=ssfshad-inkcast"
-VIEWS_BEFORE = 232          # GitHub's own count of the two weeks before this counter started
+VIEWS_BEFORE = 232          # GitHub's own count of the two weeks before this counter started. GitHub forgets older
+                            # views, so the real lifetime number is higher: that is what the + on the picture says
 
 ARROW = ('<g fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">'
          '<g class="a"><path d="M66 46v25M55 61l11 11 11-11"/></g><path d="M50 85h32"/></g>')
@@ -42,7 +43,7 @@ def views(old):
     return max(old.get("views", 0), int(numbers[-1].replace(",", "")) - asked + VIEWS_BEFORE), asked
 
 
-def svg(n, what, color, icon):
+def svg(n, what, color, icon, label, plus=False):
     text, w, h, step, x = f"{n:,}", 440, 132, 62, 132
     css, cols, commas = [], [], []
     for i, ch in enumerate(text):
@@ -55,8 +56,11 @@ def svg(n, what, color, icon):
                    f".d{i}{{transform:translateY(-{end * step}px);animation:d{i} 12s cubic-bezier(.16,.84,.3,1) infinite}}")
         cols.append(f'<g class="d{i}">' + "".join(f'<text x="{x}" y="{78 + k * step}" class="n">{k % 10}</text>' for k in range(end + 1)) + "</g>")
         x += 35
+    if plus:
+        commas.append(f'<text x="{x + 3}" y="76" class="n">+</text>')
+        x += 38
     line = x + 4 - 132
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="InkCast: {n:,} {what}">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="InkCast: {n:,}{"+" if plus else ""} {what}">
 <defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a1220"/><stop offset=".4" stop-color="#10131d"/><stop offset="1" stop-color="#0f3a78"/></linearGradient><clipPath id="c"><rect x="120" y="26" width="300" height="60"/></clipPath></defs>
 <style>.n{{font:800 56px 'Segoe UI',system-ui,-apple-system,sans-serif;fill:#fff}}.l{{font:600 17px 'Segoe UI',system-ui,-apple-system,sans-serif;fill:#c4cad8}}
 {"".join(css)}
@@ -70,7 +74,7 @@ def svg(n, what, color, icon):
 {icon}
 <g clip-path="url(#c)">{"".join(cols)}</g>{"".join(commas)}
 <path class="ink" d="M132 91q{line / 4:.0f} -7 {line / 2:.0f} 0t{line / 2:.0f} -1" fill="none" stroke="{color}" stroke-width="5" stroke-linecap="round"/>
-<text x="133" y="116" class="l">{what} and counting</text></svg>'''
+<text x="133" y="116" class="l">{label}</text></svg>'''
 
 
 def main(folder):
@@ -91,10 +95,11 @@ def main(folder):
         print("views:", e)
         new.setdefault("views", VIEWS_BEFORE)
     print(new)
-    for name, what, color, icon in (("downloads", "downloads", "#ff3b30", ARROW), ("views", "views", "#0a84ff", EYE)):
+    for name, color, icon, label, plus in (("downloads", "#ff3b30", ARROW, "downloads and counting", False),
+                                           ("views", "#0a84ff", EYE, "lifetime views", True)):
         if name in new:
             with open(os.path.join(folder, name + ".svg"), "w", encoding="utf-8") as f:
-                f.write(svg(new[name], what, color, icon))
+                f.write(svg(new[name], name, color, icon, label, plus))
     with open(state, "w", encoding="utf-8") as f:
         json.dump(new, f)
 

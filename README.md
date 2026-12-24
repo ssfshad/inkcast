@@ -4,7 +4,7 @@
 
 ![A tablet draws on a Windows PC while a phone, used as its camera, puts the presenter on the screen in a blast of fire](screenshots/demo.gif)
 
-**Free and open source. No app on your tablet or phone. No cable. No account. No subscription.** Scan a QR code and start.
+**InkCast is a free, open-source Windows app that lets you draw on your PC screen from an iPad or Android tablet, and use your phone as a wireless camera.** Everything runs in the browser of your tablet or phone: no app to install there, no cable, no account, no subscription. Scan a QR code and start.
 
 ### **[⬇ Download InkCast for Windows](https://github.com/ssfshad/inkcast/releases/latest/download/InkCast-windows-x64.zip)**
 
@@ -252,6 +252,8 @@ While it runs: **Alt + ↑ / ↓** zoom, **Alt + ← / →** rotate, **Alt + F**
 
 ## How InkCast compares
 
+**For drawing on the screen**
+
 | | InkCast | Screen-drawing apps (Epic Pen, ZoomIt, gInk) | Tablet-as-monitor apps (Spacedesk, Duet, Astropad) |
 |---|---|---|---|
 | Draw from a tablet | Yes | No, you draw with the PC's mouse or pen | Yes |
@@ -259,37 +261,81 @@ While it runs: **Alt + ↑ / ↓** zoom, **Alt + ← / →** rotate, **Alt + F**
 | Works on iPad and Android | Both | n/a | Varies by app |
 | Price | Free and open source | Free / paid | Free to subscription |
 
+**For using a phone as a camera**
+
+| | InkCast | Phone webcam apps (DroidCam, Iriun, Camo) |
+|---|---|---|
+| App on the phone | None, it runs in the browser | Needed |
+| Draw on top of the camera from a tablet | Yes | No |
+| Float over your slides in a circle, or without a background | Yes | Usually needs OBS or another program |
+| Shows up as a webcam in Zoom, Meet or Teams | Through [OBS Virtual Camera](#can-i-use-my-phone-as-a-webcam-in-zoom-google-meet-or-teams), or by sharing your screen | Yes, directly |
+| Price | Free and open source | Free to paid |
+
 ## FAQ
 
-**Can I use my iPad as a drawing tablet for Windows?**
-Yes. Run InkCast on the PC, open the address it shows in Safari on the iPad, and draw with an Apple Pencil (or your finger). The ink appears on your Windows screen live.
+### What is InkCast?
 
-**Does it work with Android tablets and the Samsung S Pen?**
+InkCast is a free, open-source app for Windows 10 and 11 (Apache 2.0 license). It does two things: it lets you **draw live on your PC screen from an iPad, Android tablet or phone**, and it turns **an Android phone, iPhone or iPad into a wireless camera** for the PC. Teachers, YouTubers, streamers and course creators use it to explain things on screen. The tablet and phone need no app, only a browser on the same WiFi.
+
+### How can I draw on my Windows screen from an iPad for free?
+
+[Download InkCast](https://github.com/ssfshad/inkcast/releases/latest), start it on the PC, and scan the QR code with the iPad. Draw with an Apple Pencil, another stylus or your finger, and the ink appears on your Windows screen live, on top of any program.
+
+### Does it work with Android tablets and the Samsung S Pen?
+
 Yes. Open the page in Chrome on any Android tablet. S Pen, other styluses and fingers all work.
 
-**Does the ink show up in OBS, Zoom or screen recordings?**
+### How can I use my phone as a wireless camera on Windows without installing an app?
+
+Start InkCast, choose **Phone camera (WiFi)** in its tray menu, scan the QR code with the phone, and tap **Allow**. The phone's camera is then live on the PC. It works with [Android phones, iPhones and iPads](#use-your-phone-as-a-camera-over-wifi-no-app-no-cable). For the steadiest picture on Android there is also a [USB mode](#use-your-android-phone-as-a-camera-usb-no-app).
+
+### Can I use my iPhone as a camera in OBS on Windows?
+
+Yes. Connect the iPhone as above, then add a **Browser Source** in OBS with the address `http://localhost:8765/camera?obs`. You get a clean picture with no buttons, and a see-through background if you remove yours.
+
+### Can I use my phone as a webcam in Zoom, Google Meet or Teams?
+
+Yes, in two ways. Share your screen with the InkCast camera floating on it, or add the camera to OBS, click **Start Virtual Camera**, and choose *OBS Virtual Camera* as your webcam in the meeting app.
+
+### How do I put my face in a circle over PowerPoint or a PDF?
+
+In the InkCast camera window, open **Effects**, choose the frame **Circle**, and click **Go live**. Your camera floats in a circle on top of PowerPoint, a PDF, a browser or any other program. Drag it anywhere and scroll to resize.
+
+### Can I remove my background without a green screen?
+
+Yes. In **Effects**, choose the background **None** to show only you, **Blur** to blur the room, or **Color** for a solid color. It runs on your PC, and nothing is uploaded.
+
+### Is there a free Epic Pen alternative that works with an iPad or Android tablet?
+
+InkCast does the same job of drawing on top of your screen, but you draw from a tablet instead of with the PC's mouse. Your mouse and keyboard stay free while you draw.
+
+### Does the ink show up in OBS, Zoom or screen recordings?
+
 Yes. The ink is drawn on your real screen, so anything that captures the screen (OBS, Streamlabs, Zoom, Teams, Google Meet, the Xbox Game Bar recorder) captures it too.
 
-**Do I need to install an app on the tablet?**
-No. It runs in the tablet's browser. You can add it to the home screen to open it full screen like an app.
+### Can I use it as a whiteboard for online teaching?
 
-**Does it need the internet?**
-Only for the first install. After that the PC and tablet talk directly over your local WiFi; nothing is sent to the cloud. (Pasting an image link is the exception: the PC downloads that image.)
+Yes. Tap **Board** and pick a white, grid, black or green chalkboard background, and tap **Screen** to go back. Each keeps its own drawings.
 
-**Is there lag?**
-Very little on a normal home network. Only pen coordinates travel over WiFi, not video. A cable from the PC to the router and 5 GHz WiFi on the tablet give the best results, and an Android tablet can [connect over USB](#connect-an-android-tablet-over-usb-lowest-lag) to skip WiFi entirely.
+### Do I need to install an app on the tablet or phone?
 
-**Why can an Android tablet connect over USB but an iPad can't?**
+No. Both run in the browser. You can add the page to the tablet's home screen to open it full screen like an app.
+
+### Is InkCast private? Does it need the internet?
+
+It needs the internet only to download it. After that the PC, tablet and phone talk directly over your own WiFi: drawings and video are never sent to the cloud. (Pasting an image link is the exception: the PC downloads that image.)
+
+### Is there lag?
+
+Very little on a normal home network. For drawing, only pen coordinates travel over WiFi, not video. A cable from the PC to the router and 5 GHz WiFi on the tablet or phone give the best results, and an Android tablet can [connect over USB](#connect-an-android-tablet-over-usb-lowest-lag) to skip WiFi entirely.
+
+### Why can an Android tablet connect over USB but an iPad can't?
+
 Android has a built-in developer tool called adb. When USB debugging is on, adb can pass network traffic through the cable: the tablet opens `http://localhost:8765` and adb carries it to InkCast on the PC. iPads have nothing like that for Windows. Apple only lets iPads talk to a PC over USB through its own apps (like iTunes), and those can't forward a web page. The one exception is a cellular iPad with **Personal Hotspot**, which can share a network over the cable, but that needs a mobile data plan. On iPad, the best setup is the PC wired to the router and the iPad on 5 GHz WiFi.
 
-**Can I use it as a whiteboard?**
-Yes. Tap **Board** and pick a white, grid, black or green chalkboard background from the menu, and tap **Screen** to go back. Each keeps its own drawings.
+### Does it work on Mac or Linux?
 
-**Can I use my phone as a webcam without installing an app?**
-Yes. Over WiFi, any phone or iPad can [share its camera from the browser](#use-your-phone-as-a-camera-over-wifi-no-app-no-cable). For the steadiest picture on Android, InkCast's USB camera launcher streams your phone's camera to the PC over USB using scrcpy, with nothing installed on the phone. It needs Android 12 or newer with USB debugging turned on. See [Use your Android phone as a camera](#use-your-android-phone-as-a-camera-usb-no-app).
-
-**Does it work on Mac or Linux?**
-The PC side is built and tested for Windows 10 and 11. Most of it is cross-platform Python, but keyboard shortcuts and fonts are Windows-specific for now.
+Not officially. The PC side is built and tested for Windows 10 and 11. Most of it is cross-platform Python, but keyboard shortcuts and fonts are Windows-specific for now.
 
 ## Building InkCast.exe
 
