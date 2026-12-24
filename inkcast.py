@@ -30,6 +30,7 @@ from PySide6.QtGui import (QAction, QColor, QFont, QGuiApplication, QIcon, QImag
 from PySide6.QtWidgets import QApplication, QLabel, QMenu, QSystemTrayIcon, QVBoxLayout, QWidget
 
 import wificam
+from camfloat import FloatingCamera, put_on_top
 
 APP = "InkCast"
 # folder with the launchers (InkCast USB.bat, camera\): next to InkCast.exe when packaged, else next to this file
@@ -64,6 +65,8 @@ HOTKEYS = [
     ("W", "board", "Whiteboard on / off"),
     ("B", "bg", "Change whiteboard background"),
     ("V", "paste", "Paste image from clipboard"),
+    ("G", "live", "Phone camera: go live / end"),
+    ("P", "hold", "Phone camera: pause / resume"),
 ]
 
 
@@ -201,6 +204,8 @@ def smooth_path(pts):
 
 
 class Overlay(QWidget):
+    page_changed = Signal()
+
     def __init__(self):
         flags = (Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint | Qt.Tool |
                  Qt.WindowTransparentForInput | Qt.WindowDoesNotAcceptFocus)
@@ -401,6 +406,7 @@ class Overlay(QWidget):
         elif t == "page":
             if d.get("p") in self.pages:
                 self.page = d["p"]
+                self.page_changed.emit()
             if d.get("bg") in BGC:
                 self.bg = d["bg"]
             self.live.clear(); self.snap.clear()
@@ -416,6 +422,7 @@ class Overlay(QWidget):
                     self.pages[name][it["id"]] = it
             if d.get("page") in self.pages:
                 self.page = d["page"]
+                self.page_changed.emit()
             if d.get("bg") in BGC:
                 self.bg = d["bg"]
             self.dirty = True
@@ -1029,6 +1036,18 @@ def main():
 
     g = overlay.geometry()
     server = Server(bridge, g.width() / max(1, g.height()))
+    floating = FloatingCamera(wificam.data_dir(), lambda: server.cam.tell_floating(on=False),
+                              lambda h: server.cam.tell_floating(h=h), lambda: stack())
+
+    def stack():
+        """The ink goes over the camera, but the whiteboard must not hide the camera."""
+        if floating.isVisible():
+            for w in ((overlay, floating) if overlay.page == "board" else (floating, overlay)):
+                if w.isVisible():
+                    put_on_top(w)
+
+    overlay.page_changed.connect(stack)
+    server.cam.on_frame = lambda data: floating.show_frame(data) if data else floating.stop()
     threading.Thread(target=server.run, daemon=True).start()
 
     url = f"http://{local_ip()}:{PORT}"
@@ -1079,6 +1098,7 @@ def main():
 
     def toggle_ink():
         overlay.setVisible(not overlay.isVisible())
+        stack()
         toggle.setText(("Hide ink" if overlay.isVisible() else "Show ink") + "\tCtrl+Alt+H")
 
     toggle.triggered.connect(toggle_ink)
@@ -1129,6 +1149,11 @@ def main():
             toggle_ink()
         elif name == "paste":
             paste_from_pc()
+        elif name == "live":
+            if not server.cam.press("go"):
+                wificam.open_window(PORT)       # no camera window yet: open it
+        elif name == "hold":
+            server.cam.press("hold")
         else:
             server.command(name)
 

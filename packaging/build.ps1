@@ -41,6 +41,7 @@ Write-Host '== Building InkCast.exe'
 & $py -m PyInstaller --noconfirm --clean --windowed --name InkCast --icon $ico `
     --distpath dist --workpath build\pyinstaller --specpath build `
     --exclude-module tkinter `
+    --add-data "$root\vendor\selfie_segmentation;vendor\selfie_segmentation" `
     inkcast.py
 if ($LASTEXITCODE) { throw 'PyInstaller failed' }
 

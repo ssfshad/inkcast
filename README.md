@@ -34,6 +34,10 @@ You already own a good camera: it's in your pocket. Choose **Phone camera (WiFi)
 - **Android, iPhone and iPad**, front or back camera, up to 1080p
 - **Draw on top of the live picture** with InkCast: circle a step in a notebook, point at a part of a circuit
 - **Ready for OBS:** one address gives you a clean picture with no buttons
+- **Test first, then go live:** you start in a private preview, and appear in a **blast of fire or a cloud of smoke** in a room that looked empty
+- **Put your camera anywhere on the desktop**, in a circle, square or rounded frame, on top of your slides
+- **Blur your background, make it one color, or remove it** so only you are left
+- Add filters, or **pause** with your own "Be right back" screen
 - **Zoom, rotate, mirror, phone light and full screen**, controlled from the PC
 - **Private:** the video goes straight from the phone to your PC over your own WiFi, never through the internet
 
@@ -156,6 +160,8 @@ then restart InkCast.
 | `Ctrl+Alt+W` | Whiteboard on / off |
 | `Ctrl+Alt+B` | Change whiteboard background |
 | `Ctrl+Alt+V` | Paste the image you copied on the PC |
+| `Ctrl+Alt+G` | Phone camera: go live / end |
+| `Ctrl+Alt+P` | Phone camera: pause / resume |
 
 The tray icon (red circle near the clock) also has Paste, Clear, Whiteboard, Hide and Quit. Click it to show the QR code again.
 
@@ -190,9 +196,23 @@ Works with Android phones, iPhones and iPads. Use it as a **face cam**, a **docu
    - **iPhone, iPad (Safari):** tap **Show Details → visit this website**.
 4. Tap **Allow** for the camera. The picture appears on the PC. Keep the page open on the phone.
 
-Move the mouse over the picture for the controls: switch camera, light, rotate, mirror, fill, zoom, 1080p / 720p and full screen. Shortcuts: **R** rotate, **M** mirror, **F** or double-click full screen, mouse wheel zoom. If the picture stutters on a weak WiFi, choose **720p**.
+**You start in a private preview.** Only the camera window shows you; the desktop and OBS show nothing until you press **Go live** (or `Ctrl+Alt+G` in any app). Check your face, light and frame first. Press **End** to go off air.
 
-**In OBS**, add a **Browser Source** with the address `http://localhost:8765/camera?obs` (1920 × 1080). It shows only the picture, with no buttons.
+**Appear in a blast:** click **Entrance**, choose **Fire** or **Smoke**, and **Try it, only for me** to see it. To appear in an empty room, put the phone on a stand, click **Take empty photo** and step out of the picture. When you go live, viewers see the empty room during a private 3-2-1, then the blast, then you. Choose **None** to go live at once.
+
+Move the mouse over the picture for the controls: switch camera, light, rotate, mirror, fit window, zoom, 1080p / 720p and full screen. Shortcuts: **R** rotate, **M** mirror, **W** fit window, **F** or double-click full screen, mouse wheel zoom.
+
+**Pause** (or **Space**, or `Ctrl+Alt+P` in any app) hides you behind an animated **PAUSED** screen until you press **Resume**. It's on the phone too. Write your own text, like "Back in 5 minutes", in **Entrance → Pause text**.
+
+**Effects** has filters (warm, cool, vivid, black and white, and *Paper* for clearer notes), brightness, contrast, and four backgrounds: **Normal**, **Blur** (with a strength slider), **Color** (a solid color, for example a green screen) and **None**. This runs on your PC, not on the internet, and needs a little extra work from it. OBS shows the same effects, and with **None** its background is see-through.
+
+**Frame** cuts the picture into a **Circle**, a **Square** or a **Rounded** shape, with a border in any color. Zoom and drag the picture to fit your face inside.
+
+**On top of any app:** when you go live, the camera appears on the desktop in its frame (or, with background **None**, only you) above your slides, PDF or browser. Drag to move, and near an edge or corner it lines up by itself. Scroll to resize, double-click to hide. Your ink is drawn over it. If you only use OBS, switch **On the desktop** off in **Effects**. You can minimize the camera window, but don't close it.
+
+**Fit window** shapes the window like the picture, so there are no black bars. When zoom cuts off the edges, **drag the picture** (or use the arrow keys) to choose which part shows. OBS follows the same rotate, mirror, zoom and position. If the picture stutters on a weak WiFi, choose **720p**. For the least delay choose **720p 60** (if your phone supports 60 pictures a second) and use 5 GHz WiFi. Press **I** to see where any delay comes from.
+
+**In OBS**, add a **Browser Source** with the address `http://localhost:8765/camera?obs` (1920 × 1080). It shows only the picture, with no buttons, and stays empty until you press **Go live**.
 
 The video goes straight from the phone to your PC over your own WiFi and never to the internet. Only the PC that runs InkCast can open the camera window. The phone page uses port `8766` (always one above InkCast's port).
 
@@ -292,6 +312,8 @@ Text uses the same font files on both ends (the PC shares its fonts with the tab
 ## Credits
 
 The USB camera and USB tablet features (both optional) use [scrcpy](https://github.com/Genymobile/scrcpy) by Genymobile (Apache License 2.0). It's downloaded from its official release on first use and isn't bundled with InkCast.
+
+The background effects use [MediaPipe Selfie Segmentation](https://www.npmjs.com/package/@mediapipe/selfie_segmentation) by Google (Apache License 2.0), included in `vendor/`.
 
 ## License
 
