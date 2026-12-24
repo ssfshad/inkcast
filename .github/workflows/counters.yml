@@ -1,0 +1,30 @@
+# Redraws the download and view counters in the README every hour.
+# The pictures live on their own branch (stats), so they don't fill the history of main.
+name: Counters
+on:
+  schedule: [{ cron: "23 * * * *" }]
+  release: { types: [published] }
+  push: { branches: [main], paths: [".github/counters.py", ".github/workflows/counters.yml"] }
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: counters
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Draw the counters
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir "$RUNNER_TEMP/stats"
+          if git fetch -q origin stats; then git archive FETCH_HEAD | tar -x -C "$RUNNER_TEMP/stats"; fi
+          python3 .github/counters.py "$RUNNER_TEMP/stats"
+      - name: Save them
+        run: |
+          git checkout -q --orphan stats
+          git rm -rfq .
+          cp "$RUNNER_TEMP"/stats/* .
+          git add downloads.svg views.svg counters.json
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Counters"
+          git push -qf origin stats

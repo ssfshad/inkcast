@@ -8,14 +8,13 @@
 
 ### **[⬇ Download InkCast for Windows](https://github.com/ssfshad/inkcast/releases/latest/download/InkCast-windows-x64.zip)**
 
-[<img src="https://raw.githubusercontent.com/ssfshad/inkcast/stats/downloads.svg" width="330" alt="How many times InkCast has been downloaded">](https://github.com/ssfshad/inkcast/releases/latest)
+[<img src="https://raw.githubusercontent.com/ssfshad/inkcast/stats/downloads.svg" width="330" alt="How many times InkCast has been downloaded">](https://github.com/ssfshad/inkcast/releases/latest) <img src="https://raw.githubusercontent.com/ssfshad/inkcast/stats/views.svg" width="330" alt="How many times this page has been viewed"><img src="https://komarev.com/ghpvc/?username=ssfshad-inkcast&style=pixel" width="1" height="1" alt="">
 
 [![Latest release](https://img.shields.io/github/v/release/ssfshad/inkcast?label=version&color=ff3b30)](https://github.com/ssfshad/inkcast/releases/latest)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 ![Platform: Windows](https://img.shields.io/badge/PC-Windows%2010%20%7C%2011-0078d4)
 ![Tablets: iPad and Android](https://img.shields.io/badge/draw%20with-iPad%20%7C%20Android-34c759)
 ![Camera: Android, iPhone and iPad](https://img.shields.io/badge/camera-Android%20%7C%20iPhone%20%7C%20iPad-ff9f0a)
-![Page views](https://komarev.com/ghpvc/?username=ssfshad-inkcast&label=views&color=ff3b30&style=flat&base=232)
 
 | ✏️ Draw on anything | 📷 Use your phone as a camera | 🔥 Look like a pro |
 |---|---|---|
