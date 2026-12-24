@@ -7,3 +7,7 @@ camera/camera-settings.bat
 build/
 dist/
 *.spec
+
+# the ready-to-run app, kept next to the source
+InkCast.exe
+_internal/
